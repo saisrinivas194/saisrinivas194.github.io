@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sai Srinivas Pedhapolla – Data Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0d1117;
+  --bg2:#161b22;
+  --bg3:#1c2128;
+  --border:#30363d;
+  --blue:#38bdf8;
+  --green:#3fb950;
+  --yellow:#e3b341;
+  --orange:#f78166;
+  --purple:#bc8cff;
+  --text:#e6edf3;
+  --muted:#8b949e;
+}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.6}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* HEADER */
+.hero{background:linear-gradient(135deg,#0d1117 0%,#0d2137 40%,#1a2744 70%,#0a3d62 100%);padding:48px 40px 36px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2338bdf8' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.hero-inner{display:flex;justify-content:space-between;align-items:flex-start;max-width:1100px;margin:0 auto;gap:32px}
+.hero-left{flex:1}
+.hero-name{font-size:42px;font-weight:700;color:#fff;letter-spacing:-1px;margin-bottom:8px}
+.hero-sub{font-size:16px;color:var(--blue);margin-bottom:24px;font-weight:500}
+.hero-logos{display:flex;gap:16px;align-items:center;margin-bottom:24px}
+.hero-logo{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12)}
+.badge-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:0}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;transition:opacity .2s}
+.badge:hover{opacity:.85}
+.badge-linkedin{background:#0A66C2;color:#fff}
+.badge-gmail{background:#EA4335;color:#fff}
+.badge-location{background:#30363d;color:#e6edf3;border:1px solid #444}
+.badge-views{background:#161b22;color:var(--blue);border:1px solid var(--blue)}
+.recruiter{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px 22px;min-width:230px;max-width:250px}
+.recruiter h3{font-size:13px;font-weight:700;color:var(--yellow);margin-bottom:14px;letter-spacing:.5px;text-transform:uppercase}
+.rec-item{margin-bottom:12px}
+.rec-label{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px}
+.rec-value{font-size:13px;color:var(--text);font-weight:500}
+
+/* QUOTE */
+.quote{background:linear-gradient(90deg,rgba(56,189,248,.08),rgba(56,189,248,.02));border-left:3px solid var(--blue);padding:14px 20px;margin:0 40px;border-radius:0 8px 8px 0;font-size:15px;color:#c9d1d9;font-style:italic}
+.quote span{color:var(--blue)}
+
+/* LAYOUT */
+.container{max-width:1100px;margin:0 auto;padding:0 40px}
+.section{padding:28px 0 0}
+.section-title{font-size:16px;font-weight:700;color:var(--text);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.grid-4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px}
+
+/* CARDS */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px}
+.card-sm{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+
+/* CODE BLOCK */
+.code-block{background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:16px;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.7;overflow-x:auto}
+.c-key{color:#79c0ff}.c-str{color:#a5d6ff}.c-bracket{color:#e6edf3}.c-list{color:#ffa657}.c-comment{color:#8b949e}
+
+/* HIGHLIGHTS */
+.highlight-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid rgba(48,54,61,.5);font-size:14px}
+.highlight-item:last-child{border-bottom:none}
+.highlight-icon{font-size:16px;margin-top:1px;flex-shrink:0}
+
+/* STATS COUNTER */
+.stats-row{display:grid;grid-template-columns:repeat(6,1fr);gap:0;background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:24px 0}
+.stat-item{padding:18px 12px;text-align:center;border-right:1px solid var(--border)}
+.stat-item:last-child{border-right:none}
+.stat-num{font-size:26px;font-weight:700;color:var(--blue);display:flex;align-items:center;justify-content:center;gap:4px}
+.stat-icon{font-size:18px}
+.stat-label{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* TECH STACK */
+.tech-table{width:100%;border-collapse:collapse}
+.tech-table tr{border-bottom:1px solid var(--border)}
+.tech-table tr:last-child{border-bottom:none}
+.tech-table td{padding:10px 12px;font-size:13px}
+.tech-table td:first-child{color:var(--muted);font-weight:600;white-space:nowrap;width:140px;font-size:12px}
+.tech-badges{display:flex;flex-wrap:wrap;gap:6px}
+.tb{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:5px;font-size:12px;font-weight:600;color:#fff}
+
+/* TIMELINE */
+.timeline{display:flex;flex-direction:column;gap:16px}
+.tl-item{display:flex;gap:14px;align-items:flex-start}
+.tl-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.tl-dot-blue{background:#38bdf8;box-shadow:0 0 8px #38bdf8}
+.tl-dot-green{background:#3fb950;box-shadow:0 0 8px #3fb950}
+.tl-dot-yellow{background:#e3b341;box-shadow:0 0 8px #e3b341}
+.tl-dot-red{background:#f78166;box-shadow:0 0 8px #f78166}
+.tl-line{display:flex;flex-direction:column}
+.tl-date{font-size:11px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.tl-title{font-size:13px;font-weight:700;color:var(--text)}
+.tl-company{font-size:12px;color:var(--blue)}
+
+/* PROJECTS */
+.project-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.project-title{font-size:14px;font-weight:700;color:var(--text)}
+.project-desc{font-size:13px;color:var(--muted);line-height:1.5}
+.project-flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0}
+.flow-step{background:var(--bg3);border:1px solid var(--border);border-radius:5px;padding:3px 8px;font-size:11px;font-weight:600;color:var(--text)}
+.flow-arrow{color:var(--muted);font-size:12px}
+
+/* GITHUB STATS */
+.stats-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px;margin-bottom:16px}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center}
+.stat-card img{width:100%;border-radius:8px;display:block}
+.stat-card-title{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:10px;text-align:left}
+
+/* BOTTOM 4 */
+.bottom-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px}
+.bottom-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.check-item{display:flex;align-items:flex-start;gap:8px;font-size:13px;padding:4px 0;color:#c9d1d9}
+.check-item .check{color:var(--green);flex-shrink:0}
+.check-item .empty{color:var(--muted);flex-shrink:0}
+.connect-item{display:flex;align-items:center;gap:8px;font-size:13px;padding:5px 0;color:#c9d1d9}
+.connect-icon{font-size:15px;width:20px;text-align:center}
+
+/* FOOTER */
+.footer{background:linear-gradient(135deg,#0a3d62,#0d2137,#0d1117);padding:24px 40px;margin-top:32px;display:flex;justify-content:space-between;align-items:center}
+.footer-left{font-size:14px;color:#8b949e;font-style:italic}
+.footer-left span{color:var(--yellow)}
+.footer-right{font-size:14px;color:#c9d1d9;font-weight:600}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--border);margin:24px 0}
+
+/* STREAK */
+.streak-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:16px}
+.streak-wrap img{width:100%;display:block}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-name">Sai Srinivas Pedhapolla</div>
+      <div class="hero-sub">Data Engineer | AI-Enabled Pipelines | Cloud Architecture</div>
+      <div class="hero-logos">
+        <div class="hero-logo">☁️</div>
+        <div class="hero-logo">🐍</div>
+        <div class="hero-logo">⚡</div>
+        <div class="hero-logo">🔥</div>
+        <div class="hero-logo">📊</div>
+      </div>
+      <div class="badge-row">
+        <a href="https://www.linkedin.com/in/saisrinivas-data-analyst/" class="badge badge-linkedin">in &nbsp;LinkedIn</a>
+        <a href="mailto:saisrinivaspedhapolla@gmail.com" class="badge badge-gmail">✉ &nbsp;Gmail</a>
+        <span class="badge badge-location">🇺🇸 United States</span>
+        <span class="badge badge-views">👁 Profile Views</span>
+      </div>
+    </div>
+    <div class="recruiter">
+      <h3>🎯 Recruiter Snapshot</h3>
+      <div class="rec-item"><div class="rec-label">🎯 Looking For</div><div class="rec-value">Data Engineer / Analytics Engineer</div></div>
+      <div class="rec-item"><div class="rec-label">📍 Location</div><div class="rec-value">Boston, MA, United States</div></div>
+      <div class="rec-item"><div class="rec-label">🛂 Work Authorization</div><div class="rec-value">F-1 OPT (STEM Extension Eligible)</div></div>
+      <div class="rec-item"><div class="rec-label">📅 Availability</div><div class="rec-value">Open to Full-time Opportunities</div></div>
+      <div class="rec-item" style="margin-bottom:0"><div class="rec-label">💼 Preferred Work</div><div class="rec-value">On-site / Hybrid / Remote</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- QUOTE -->
+<div class="quote" style="margin-top:20px">
+  <span>🚀</span> &nbsp;<em>Turning messy, multi-source data into reliable, analytics-ready pipelines — one transformation at a time.</em>
+</div>
+
+<!-- ABOUT + HIGHLIGHTS -->
+<div class="container">
+  <div class="section">
+    <div class="grid-2">
+      <div class="card">
+        <div class="section-title">🧠 About Me</div>
+        <div class="code-block">
+<span class="c-key">data_engineer</span> <span class="c-bracket">= {</span><br>
+&nbsp;&nbsp;<span class="c-str">"name"</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : <span class="c-list">"Sai Srinivas Pedhapolla"</span>,<br>
+&nbsp;&nbsp;<span class="c-str">"experience"</span> : <span class="c-list">"2+ years"</span>,<br>
+&nbsp;&nbsp;<span class="c-str">"focus"</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : [<span class="c-list">"ETL Pipelines"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-list">"Cloud Architecture"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-list">"AI-Enabled Data Systems"</span>],<br>
+&nbsp;&nbsp;<span class="c-str">"stack"</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : [<span class="c-list">"Python"</span>, <span class="c-list">"PySpark"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-list">"SQL"</span>, <span class="c-list">"Databricks"</span>],<br>
+&nbsp;&nbsp;<span class="c-str">"currently"</span>  : <span class="c-list">"Data Engineering Intern @ Goods Unite Us"</span>,<br>
+&nbsp;&nbsp;<span class="c-str">"interests"</span>  : [<span class="c-list">"LLM Workflows"</span>, <span class="c-list">"RAG"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-list">"Agentic AI"</span>, <span class="c-list">"GenAI"</span>],<br>
+&nbsp;&nbsp;<span class="c-str">"education"</span>  : <span class="c-list">"M.S. Data Science — NJIT"</span>,<br>
+<span class="c-bracket">}</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-title">⚡ Key Highlights</div>
+        <div class="highlight-item"><span class="highlight-icon">🔄</span><span>Architected end-to-end ETL pipelines with AWS S3 → Parquet</span></div>
+        <div class="highlight-item"><span class="highlight-icon">📊</span><span>Built GA4 real-time analytics dashboard for revenue reconciliation</span></div>
+        <div class="highlight-item"><span class="highlight-icon">❄️</span><span>Led Snowflake → Firebase migration with schema redesign</span></div>
+        <div class="highlight-item"><span class="highlight-icon">🤖</span><span>Hands-on with LLM-powered workflows, RAG & Agentic AI</span></div>
+        <div class="highlight-item"><span class="highlight-icon">⚙️</span><span>Automated CI/CD pipelines using GitHub Actions + ECS Fargate</span></div>
+        <div class="highlight-item"><span class="highlight-icon">🎯</span><span>Reduced manual processing effort across batch & recurring jobs</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS COUNTERS -->
+  <div class="stats-row">
+    <div class="stat-item"><div class="stat-num"><span class="stat-icon">🏢</span>3+</div><div class="stat-label">Companies Worked</div></div>
+    <div class="stat-item"><div class="stat-num"><span class="stat-icon">🚀</span>5+</div><div class="stat-label">Projects Delivered</div></div>
+    <div class="stat-item"><div class="stat-num"><span class="stat-icon">☁️</span>6+</div><div class="stat-label">Cloud Services</div></div>
+    <div class="stat-item"><div class="stat-num"><span class="stat-icon">⚡</span>2+</div><div class="stat-label">Years Experience</div></div>
+    <div class="stat-item"><div class="stat-num"><span class="stat-icon">💻</span>10+</div><div class="stat-label">Tech Stack</div></div>
+    <div class="stat-item"><div class="stat-num"><span class="stat-icon">📚</span>∞</div><div class="stat-label">Learning & Growing</div></div>
+  </div>
+
+  <!-- TECH STACK + TIMELINE -->
+  <div class="grid-2" style="margin-bottom:0">
+    <div class="card">
+      <div class="section-title">🛠️ Tech Stack</div>
+      <table class="tech-table">
+        <tr><td>Languages & Query</td><td><div class="tech-badges">
+          <span class="tb" style="background:#3776AB">🐍 Python</span>
+          <span class="tb" style="background:#4479A1">🗃 SQL</span>
+          <span class="tb" style="background:#E25A1C">⚡ PySpark</span>
+          <span class="tb" style="background:#E25A1C">🔥 Spark SQL</span>
+        </div></td></tr>
+        <tr><td>Cloud & Platforms</td><td><div class="tech-badges">
+          <span class="tb" style="background:#FF9900;color:#000">☁️ AWS</span>
+          <span class="tb" style="background:#569A31">🪣 S3</span>
+          <span class="tb" style="background:#FF9900;color:#000">🔧 Glue</span>
+          <span class="tb" style="background:#FF9900;color:#000">λ Lambda</span>
+          <span class="tb" style="background:#FF3621">🧱 Databricks</span>
+        </div></td></tr>
+        <tr><td>Data & Storage</td><td><div class="tech-badges">
+          <span class="tb" style="background:#29B5E8">❄️ Snowflake</span>
+          <span class="tb" style="background:#FFCA28;color:#000">🔥 Firebase</span>
+          <span class="tb" style="background:#8C4FFF">📦 Redshift</span>
+          <span class="tb" style="background:#50ABF1">📄 Parquet</span>
+        </div></td></tr>
+        <tr><td>Libraries & Tools</td><td><div class="tech-badges">
+          <span class="tb" style="background:#150458">🐼 Pandas</span>
+          <span class="tb" style="background:#FF4B4B">📱 Streamlit</span>
+          <span class="tb" style="background:#2496ED">🐳 Docker</span>
+          <span class="tb" style="background:#2088FF">⚙️ GH Actions</span>
+          <span class="tb" style="background:#F2C811;color:#000">📊 Power BI</span>
+        </div></td></tr>
+        <tr><td>AI & Emerging</td><td><div class="tech-badges">
+          <span class="tb" style="background:#412991">🤖 OpenAI</span>
+          <span class="tb" style="background:#00B4AB">🧠 RAG Systems</span>
+          <span class="tb" style="background:#6366F1">🕹 Agentic AI</span>
+        </div></td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="section-title">📅 Experience Timeline</div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-dot tl-dot-blue"></div><div class="tl-line"><div class="tl-date">Sep 2025 – Present</div><div class="tl-title">Software Intern – Data Engineering</div><div class="tl-company">Goods Unite Us</div></div></div>
+        <div class="tl-item"><div class="tl-dot tl-dot-green"></div><div class="tl-line"><div class="tl-date">2025</div><div class="tl-title">M.S. Data Science</div><div class="tl-company">New Jersey Institute of Technology</div></div></div>
+        <div class="tl-item"><div class="tl-dot tl-dot-yellow"></div><div class="tl-line"><div class="tl-date">2024 – 2025</div><div class="tl-title">Python Developer & R&D</div><div class="tl-company">Webdaddy</div></div></div>
+        <div class="tl-item"><div class="tl-dot tl-dot-red"></div><div class="tl-line"><div class="tl-date">2022 – 2023</div><div class="tl-title">R&D Data Analyst</div><div class="tl-company">Findem</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PROJECTS -->
+  <div class="section-title">🚀 Featured Projects</div>
+  <div class="grid-3">
+    <div class="project-card">
+      <div class="project-title">📊 GA4 Revenue Reconciliation Dashboard</div>
+      <div class="project-desc">Built real-time dashboard to reconcile revenue across purchases, renewals & refunds.</div>
+      <div class="project-flow">
+        <span class="flow-step">Google Analytics 4</span><span class="flow-arrow">→</span>
+        <span class="flow-step">Python</span><span class="flow-arrow">→</span>
+        <span class="flow-step">Streamlit</span><span class="flow-arrow">→</span>
+        <span class="flow-step">Dashboard</span>
+      </div>
+      <div class="tech-badges">
+        <span class="tb" style="background:#3776AB">🐍 Python</span>
+        <span class="tb" style="background:#FF4B4B">Streamlit</span>
+        <span class="tb" style="background:#3F4F75">Plotly</span>
+        <span class="tb" style="background:#E37400">GA4 API</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-title">❄️ Snowflake → Firebase Migration</div>
+      <div class="project-desc">Redesigned relational schemas and migrated data to a document-based architecture.</div>
+      <div class="project-flow">
+        <span class="flow-step">Snowflake</span><span class="flow-arrow">→</span>
+        <span class="flow-step">Python ETL</span><span class="flow-arrow">→</span>
+        <span class="flow-step">Firebase Firestore</span>
+      </div>
+      <div class="tech-badges">
+        <span class="tb" style="background:#29B5E8">❄️ Snowflake</span>
+        <span class="tb" style="background:#FFCA28;color:#000">🔥 Firebase</span>
+        <span class="tb" style="background:#3776AB">🐍 Python</span>
+        <span class="tb" style="background:#333">JSON</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-title">🏛️ Political Donation ETL Pipeline</div>
+      <div class="project-desc">Ingested FEC data via S3, transformed with PySpark & stored in Parquet at scale.</div>
+      <div class="project-flow">
+        <span class="flow-step">FEC API</span><span class="flow-arrow">→</span>
+        <span class="flow-step">AWS S3</span><span class="flow-arrow">→</span>
+        <span class="flow-step">PySpark</span><span class="flow-arrow">→</span>
+        <span class="flow-step">Parquet</span><span class="flow-arrow">→</span>
+        <span class="flow-step">Redshift</span>
+      </div>
+      <div class="tech-badges">
+        <span class="tb" style="background:#FF9900;color:#000">☁️ AWS</span>
+        <span class="tb" style="background:#E25A1C">⚡ PySpark</span>
+        <span class="tb" style="background:#2496ED">🐳 Docker</span>
+        <span class="tb" style="background:#2088FF">CI/CD</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin:16px 0">
+    <a href="https://github.com/saisrinivas194" class="badge badge-views" style="display:inline-flex">🔗 View all repositories →</a>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- GITHUB STATS -->
+  <div class="section-title">📈 GitHub Stats</div>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-card-title">📊 GitHub Stats</div>
+      <img src="https://github-readme-stats.vercel.app/api?username=saisrinivas194&show_icons=true&theme=tokyonight&include_all_commits=true&count_private=true&hide_border=true&rank_icon=github" alt="GitHub Stats"/>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-title">💬 Most Used Languages</div>
+      <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=saisrinivas194&layout=compact&theme=tokyonight&hide_border=true&langs_count=5" alt="Top Languages"/>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-title">🐍 Contribution Snake</div>
+      <img src="https://raw.githubusercontent.com/saisrinivas194/saisrinivas194/output/github-contribution-grid-snake-dark.svg" alt="Snake"/>
+      <div style="text-align:center;font-size:12px;color:#f78166;margin-top:8px;font-weight:600">🔥 Keep contributing!</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-title">📉 Activity Graph</div>
+      <img src="https://github-readme-activity-graph.vercel.app/graph?username=saisrinivas194&theme=tokyo-night&hide_border=true&area=true" alt="Activity Graph"/>
+    </div>
+  </div>
+  <div class="streak-wrap">
+    <img src="https://streak-stats.demolab.com?user=saisrinivas194&theme=tokyonight&hide_border=true&date_format=M%20j%5B%2C%20Y%5D" alt="GitHub Streak"/>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- BOTTOM 4 COLUMNS -->
+  <div class="grid-4" style="margin-bottom:32px">
+    <div class="bottom-card">
+      <div class="bottom-title">🎯 Current Focus</div>
+      <div class="check-item"><span class="check">✅</span><span>Mastering Databricks & Spark Optimization</span></div>
+      <div class="check-item"><span class="check">✅</span><span>Building Production-Grade ETL Pipelines</span></div>
+      <div class="check-item"><span class="check">✅</span><span>Exploring Agentic AI for Data Engineering</span></div>
+      <div class="check-item"><span class="check">✅</span><span>Preparing for Mid-Level Data Engineering Roles</span></div>
+    </div>
+    <div class="bottom-card">
+      <div class="bottom-title">📜 Certifications</div>
+      <div class="check-item"><span class="check">✅</span><span>AWS Certified Cloud Practitioner</span></div>
+      <div class="check-item"><span class="check">✅</span><span>Databricks Fundamentals</span></div>
+      <div class="check-item"><span class="check">✅</span><span>Snowflake Hands-On Training</span></div>
+      <div class="check-item"><span class="check">✅</span><span>Python for Data Engineering</span></div>
+    </div>
+    <div class="bottom-card">
+      <div class="bottom-title">🌱 Currently Learning</div>
+      <div class="check-item"><span class="empty">⬜</span><span>Advanced Spark Performance Tuning</span></div>
+      <div class="check-item"><span class="empty">⬜</span><span>Snowflake Optimization Techniques</span></div>
+      <div class="check-item"><span class="empty">⬜</span><span>Lakehouse Architecture</span></div>
+      <div class="check-item"><span class="empty">⬜</span><span>Agentic AI & LLM Orchestration</span></div>
+    </div>
+    <div class="bottom-card">
+      <div class="bottom-title">📬 Let's Connect</div>
+      <div class="connect-item"><span class="connect-icon">📧</span><a href="mailto:saisrinivaspedhapolla@gmail.com">saisrinivaspedhapolla@gmail.com</a></div>
+      <div class="connect-item"><span class="connect-icon">💼</span><a href="https://www.linkedin.com/in/saisrinivas-data-analyst/">linkedin.com/in/saisrinivas-data-analyst</a></div>
+      <div class="connect-item"><span class="connect-icon">🐙</span><a href="https://github.com/saisrinivas194">github.com/saisrinivas194</a></div>
+      <div class="connect-item"><span class="connect-icon">📄</span><a href="#">View My Resume</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-left">⭐ <em>Data is the new oil, but <span>insights are the engine.</span></em></div>
+  <div class="footer-right">Thanks for visiting! 😊</div>
+</div>
+
+</body>
+</html>
